@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Juno Bakery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="sticky-header">
+        <div class="header-left"></div>
+        <a href="/">
+          <div class="header-center">
+                  <img src="{{ url_for('static', filename='juno_logo.png') }}" alt="Juno Bakery logo"  class="header-logo">
+                  Juno Bakery & Cafe
+          </div>
+        </a>
+        <div class="header-right" >
+            <a href=signin>Sign in</a>
+        </div>
+    </header>
+
+    <main>
+        {% block content %}
+        {% endblock %}
+    </main>
+
+</body>
+</html>

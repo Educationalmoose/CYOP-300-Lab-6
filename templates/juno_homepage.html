@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+
+{% block content %}
+<section class="centered-section">
+    <h1 class="section-title">Drinks</h1>
+
+    <ul style="list-style-type: none; padding: 0;">
+        <li>Coffee</li>
+        <li>Milk Tea</li>
+        <li>Fruit Tea</li>
+        <li>Lemonade</li>
+    </ul>
+</section>
+
+<section class="centered-section">
+    <h1 class="section-title">Top Ten Boba</h1>
+
+    <ul style="list-style-type: none; padding: 0;">
+        <li>Coffee</li>
+        <li>Milk Tea</li>
+        <li>Fruit Tea</li>
+        <li>Lemonade</li>
+    </ul>
+</section>
+
+<section id="locations">
+
+    <div class="centered-section" style="padding-bottom: 0;">
+        <h1 class="section-title">Locations</h1>
+    </div>
+
+    <div class="grid-container">
+
+        {% for store in locations %}
+        <div class="info-box">
+            <img src="{{ url_for('static', filename=store.image) }}" alt="Image of {{store.name}}">
+            <h3>{{store.name}}</h3>
+            <p>{{store.address}}</p>
+            <a href="{{ store.link }}" target="_blank">Directions</a>
+        </div>
+        {% endfor %}
+
+    </div>
+</section>
+
+{% endblock %}
